@@ -5,6 +5,7 @@ import {
   Terminal, Copy, LogOut, List, Trash2, ExternalLink, RefreshCw, Edit
 } from 'lucide-vue-next'
 import CyberAlert from '~/components/CyberAlert.vue'
+import { Analytics } from '@vercel/analytics/nuxt'
 
 const isAuthenticated = ref(false)
 const pinInput = ref('')
@@ -241,6 +242,7 @@ onUnmounted(() => { window.removeEventListener('keydown', handleKeydown) })
     <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-20 pointer-events-none animate-[scan_20s_linear_infinite]"></div>
     <div class="fixed top-[-20%] right-[-10%] w-[600px] h-[600px] bg-cyber-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
 
+    <Analytics />
     <CyberAlert :show="alert.show" :title="alert.title" :message="alert.message" :type="alert.type" @cancel="closeAlert" @confirm="handleAlertConfirm" />
 
     <transition name="fade-slide" mode="out-in">
